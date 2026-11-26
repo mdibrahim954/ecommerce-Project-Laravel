@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+@import './theme.css';
+
+/* Dashboard styling follows TailAdmin (MIT, https://github.com/TailAdmin), recolored with the shop palette. */
+@theme {
+    --font-sans: 'Outfit', 'Noto Sans Bengali', 'Nirmala UI', ui-sans-serif, system-ui, sans-serif;
+    --shadow-theme-xs: 0 1px 2px 0 rgb(16 24 40 / 0.05);
+    --shadow-theme-lg: 0 12px 16px -4px rgb(16 24 40 / 0.08), 0 4px 6px -2px rgb(16 24 40 / 0.03);
+}
+
+@layer base {
+    body {
+        @apply bg-gray-50 font-sans text-sm text-gray-700 antialiased dark:bg-gray-950 dark:text-gray-300;
+    }
+
+    *,
+    ::before,
+    ::after {
+        border-color: var(--color-gray-200);
+    }
+
+    .dark *,
+    .dark ::before,
+    .dark ::after {
+        border-color: var(--color-gray-800);
+    }
+
+    button:not(:disabled),
+    select,
+    summary {
+        cursor: pointer;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-brand-600);
+        outline-offset: 2px;
+    }
+}
+
+@utility card {
+    @apply rounded-2xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/3;
+}
+
+@utility card-title {
+    @apply text-lg font-semibold text-gray-800 dark:text-white/90;
+}
+
+@utility menu-item {
+    @apply relative flex min-h-10 items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100 dark:text-gray-300 dark:hover:bg-white/5;
+}
+
+@utility menu-item-active {
+    @apply bg-brand-50 text-brand-600 hover:bg-brand-50 dark:bg-brand-500/12 dark:text-brand-300 dark:hover:bg-brand-500/12;
+}
+
+@utility field {
+    @apply h-11 w-full min-w-0 rounded-[10px] border border-gray-300 bg-white px-4 py-2.5 text-base text-gray-800 shadow-theme-xs transition-colors placeholder:text-gray-400 focus:border-brand-300 focus:ring-3 focus:ring-brand-500/20 focus:outline-none sm:text-sm dark:border-gray-700 dark:bg-gray-900 dark:text-white/90 dark:placeholder:text-gray-500;
+}
+
+@utility field-label {
+    @apply mb-1.5 block text-sm font-medium text-gray-700 dark:text-gray-400;
+}
+
+@utility check {
+    @apply size-4.5 shrink-0 accent-brand-600;
+}
+
+@utility btn {
+    @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-[10px] px-5 py-2.5 text-sm font-medium whitespace-nowrap transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+}
+
+@utility btn-primary {
+    @apply bg-brand-600 text-white shadow-theme-xs hover:bg-brand-700;
+}
+
+@utility btn-outline {
+    @apply border border-gray-300 bg-white text-gray-700 shadow-theme-xs hover:bg-gray-50 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-300 dark:hover:bg-white/5;
+}
+
+@utility btn-danger {
+    @apply bg-red-600 text-white hover:bg-red-700;
+}
+
+@utility icon-btn {
+    @apply inline-grid size-9 place-items-center rounded-lg text-gray-500 hover:bg-gray-100 hover:text-gray-800 dark:text-gray-400 dark:hover:bg-white/5 dark:hover:text-white;
+}
+
+.table {
+    @apply w-full text-left sm:min-w-[720px];
+
+    thead tr {
+        @apply border-y border-gray-100 dark:border-gray-800;
+    }
+
+    th {
+        @apply px-5 py-3 text-xs font-medium text-gray-500 sm:px-6 dark:text-gray-400;
+    }
+
+    td {
+        @apply px-5 py-3.5 sm:px-6;
+    }
+
+    tbody tr {
+        @apply border-b border-gray-100 last:border-0 dark:border-gray-800;
+    }
+}
+
+/* Keeps visually hidden labels inside scrolling tables from widening the page. */
+.overflow-x-auto {
+    position: relative;
+}
+
+/* On phones every row becomes a card; admin.js copies the column names into data-label. */
+@media (max-width: 639px) {
+    .table,
+    .table tbody,
+    .table tr,
+    .table td {
+        display: block;
+        width: 100%;
+    }
+
+    .table thead {
+        display: none;
+    }
+
+    .table tbody tr {
+        padding: 0.75rem 1rem;
+    }
+
+    .table td {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.375rem 0;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    .table td:first-child {
+        justify-content: flex-start;
+        padding-bottom: 0.625rem;
+        text-align: left;
+    }
+
+    .table td:not(:first-child)::before {
+        content: attr(data-label);
+        flex-shrink: 0;
+        color: var(--color-gray-500);
+        font-size: 0.75rem;
+    }
+
+    .table td.text-right:last-child {
+        justify-content: flex-end;
+    }
+
+    .table td.text-right:last-child::before {
+        content: none;
+    }
+
+    .table td:empty {
+        display: none;
+    }
+}

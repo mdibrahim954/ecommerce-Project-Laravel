@@ -1,0 +1,2 @@
+{{ $item->label }}
+@if ($item->badge)<span @class(['absolute top-2 left-[calc(100%-1.25rem)] rounded-full px-1.5 py-0.5 text-[10px] leading-none font-bold whitespace-nowrap text-white normal-case', 'bg-sale-deep' => $item->badge_color === 'sale', 'bg-brand-600' => $item->badge_color === 'brand', 'bg-accent' => $item->badge_color === 'accent', 'bg-success' => $item->badge_color === 'success'])>{{ $item->badge }}</span>@endif
